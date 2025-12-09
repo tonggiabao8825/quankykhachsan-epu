@@ -133,9 +133,10 @@ namespace QuanLyKhachSan_Tung.view
 
                 if (result == DialogResult.Yes)
                 {
-                    this.Close(); // Đóng form đăng ký
+                    
                     Form_Dangnhap dangnhap = new Form_Dangnhap();
                     dangnhap.Show(); // Mở form đăng nhập
+                    this.Hide(); // Ẩn form đăng ký
                 }
                 else
                 {

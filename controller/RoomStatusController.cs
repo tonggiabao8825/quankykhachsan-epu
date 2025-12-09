@@ -1,4 +1,4 @@
-using QuanLyKhachSan_Tung.database;
+﻿using QuanLyKhachSan_Tung.database;
 using QuanLyKhachSan_Tung.model;
 using System;
 using System.Collections.Generic;
@@ -12,87 +12,87 @@ namespace QuanLyKhachSan_Tung.controller
     {
         private QuanLyDatPhongCtrl _bookingCtrl;
 
-    public RoomStatusController()
+        public RoomStatusController()
         {
-      _bookingCtrl = new QuanLyDatPhongCtrl();
-      }
+            _bookingCtrl = new QuanLyDatPhongCtrl();
+        }
         public List<RoomStatus> GetAllRoomStatus()
         {
-          List<RoomStatus> roomStatusList = new List<RoomStatus>();
+            List<RoomStatus> roomStatusList = new List<RoomStatus>();
 
             try
-      {
-           // L?y t?t c? ph�ng
-              List<string> allRooms = _bookingCtrl.GetAllRoomNumbers();
-        
-         // L?y t?t c? booking hi?n t?i
-    List<QuanLyDatPhong> currentBookings = _bookingCtrl.GetData();
+            {
+                // L?y t?t c? phòng
+                List<string> allRooms = _bookingCtrl.GetAllRoomNumbers();
 
-       foreach (string roomNumber in allRooms)
-      {
-       RoomStatus status = new RoomStatus
-         {
-    MaPhong = roomNumber,
-               TenPhong = roomNumber,
-               IsOccupied = false
-              };
+                // L?y t?t c? booking hi?n t?i
+                List<QuanLyDatPhong> currentBookings = _bookingCtrl.GetData();
 
-             // T�m booking cho ph�ng n�y
-          var booking = currentBookings.FirstOrDefault(b => b.TenPhong == roomNumber);
-       
-   if (booking != null)
-         {
-            status.IsOccupied = true;
-         status.TenKhachHang = booking.TenKH;
-status.SoDienThoai = booking.SoDT;
-    status.NgayNhanPhong = booking.NgayNhanPhong;
-     status.NgayTraPhong = booking.NgayTraPhong;
-    }
+                foreach (string roomNumber in allRooms)
+                {
+                    RoomStatus status = new RoomStatus
+                    {
+                        MaPhong = roomNumber,
+                        TenPhong = roomNumber,
+                        IsOccupied = false
+                    };
 
-        roomStatusList.Add(status);
-             }
-  }
+                    // Tìm booking cho phòng này
+                    var booking = currentBookings.FirstOrDefault(b => b.TenPhong == roomNumber);
+
+                    if (booking != null)
+                    {
+                        status.IsOccupied = true;
+                        status.TenKhachHang = booking.TenKH;
+                        status.SoDienThoai = booking.SoDT;
+                        status.NgayNhanPhong = booking.NgayNhanPhong;
+                        status.NgayTraPhong = booking.NgayTraPhong;
+                    }
+
+                    roomStatusList.Add(status);
+                }
+            }
             catch (Exception ex)
-    {
-        MessageBox.Show("L?i khi l?y tr?ng th�i ph�ng: " + ex.Message,
-            "L?i", MessageBoxButtons.OK, MessageBoxIcon.Error);
-  }
+            {
+                MessageBox.Show("Lỗi khi lấy trạng thái phòng: " + ex.Message,
+                    "L?i", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
-          return roomStatusList;
+            return roomStatusList;
         }
         public RoomStatus GetRoomStatus(string roomNumber)
         {
             try
- {
-             var allStatus = GetAllRoomStatus();
-      return allStatus.FirstOrDefault(r => r.TenPhong == roomNumber);
-   }
-    catch (Exception ex)
-       {
-                MessageBox.Show("L?i khi l?y th�ng tin ph�ng: " + ex.Message,
-       "L?i", MessageBoxButtons.OK, MessageBoxIcon.Error);
-       return null;
+            {
+                var allStatus = GetAllRoomStatus();
+                return allStatus.FirstOrDefault(r => r.TenPhong == roomNumber);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi lấy thông tin phòng: " + ex.Message,
+       "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
             }
         }
         public Dictionary<string, int> GetRoomStatistics()
         {
-  var stats = new Dictionary<string, int>();
-            
+            var stats = new Dictionary<string, int>();
+
             try
             {
-     var allStatus = GetAllRoomStatus();
-                
-  stats["TongSoPhong"] = allStatus.Count;
-       stats["PhongDangCoKhach"] = allStatus.Count(r => r.IsOccupied);
-                stats["PhongTrong"] = allStatus.Count(r => !r.IsOccupied);
- }
-       catch (Exception ex)
-    {
-MessageBox.Show("L?i khi l?y th?ng k�: " + ex.Message,
-           "L?i", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    }
+                var allStatus = GetAllRoomStatus();
 
-    return stats;
-}
+                stats["TongSoPhong"] = allStatus.Count;
+                stats["PhongDangCoKhach"] = allStatus.Count(r => r.IsOccupied);
+                stats["PhongTrong"] = allStatus.Count(r => !r.IsOccupied);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi lấy thông kê: " + ex.Message,
+                           "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            return stats;
+        }
     }
 }

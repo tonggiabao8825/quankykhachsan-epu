@@ -41,8 +41,11 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pn_head = new System.Windows.Forms.Panel();
             this.pn_body = new System.Windows.Forms.Panel();
+            this.lblWelcome = new System.Windows.Forms.Label();
+            this.lblDatetime = new System.Windows.Forms.Label();
             this.pn_west.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pn_head.SuspendLayout();
             this.SuspendLayout();
             // 
             // pn_west
@@ -186,6 +189,8 @@
             // pn_head
             // 
             this.pn_head.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
+            this.pn_head.Controls.Add(this.lblDatetime);
+            this.pn_head.Controls.Add(this.lblWelcome);
             this.pn_head.Dock = System.Windows.Forms.DockStyle.Top;
             this.pn_head.Location = new System.Drawing.Point(309, 0);
             this.pn_head.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -202,6 +207,30 @@
             this.pn_body.Name = "pn_body";
             this.pn_body.Size = new System.Drawing.Size(1294, 807);
             this.pn_body.TabIndex = 2;
+            // 
+            // lblWelcome
+            // 
+            this.lblWelcome.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblWelcome.Font = new System.Drawing.Font("Microsoft Sans Serif", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWelcome.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.lblWelcome.Location = new System.Drawing.Point(0, 0);
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Size = new System.Drawing.Size(1294, 73);
+            this.lblWelcome.TabIndex = 0;
+            this.lblWelcome.Text = "Chào mừng";
+            this.lblWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblDatetime
+            // 
+            this.lblDatetime.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblDatetime.Font = new System.Drawing.Font("Microsoft Sans Serif", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDatetime.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.lblDatetime.Location = new System.Drawing.Point(0, 92);
+            this.lblDatetime.Name = "lblDatetime";
+            this.lblDatetime.Size = new System.Drawing.Size(1294, 54);
+            this.lblDatetime.TabIndex = 1;
+            this.lblDatetime.Text = "Timer";
+            this.lblDatetime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // Form_zMain
             // 
@@ -221,6 +250,7 @@
             this.Load += new System.EventHandler(this.Form_zMain_Load);
             this.pn_west.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.pn_head.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -239,5 +269,7 @@
         private System.Windows.Forms.Button btn_datphong;
         private System.Windows.Forms.Button btn_thoat;
         private System.Windows.Forms.Button btn_dangxuat;
+        private System.Windows.Forms.Label lblWelcome;
+        private System.Windows.Forms.Label lblDatetime;
     }
 }

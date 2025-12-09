@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,7 +15,7 @@ namespace QuanLyKhachSan_Tung.view
     public partial class Form_zMain : Form
     {
         private Form currentFormChild;
-
+        private Timer _timer = new Timer();
         public Form_zMain()
         {
             InitializeComponent();
@@ -91,6 +92,18 @@ namespace QuanLyKhachSan_Tung.view
             customizeButtons(btn_quanlydichvu);
             customizeButtons(btn_dangxuat);
             customizeButtons(btn_thoat);
+
+            // 1.Hiển thị thông tin người dùng
+            HienThiThongTinNguoiDung();
+
+
+            // Chỉ cần đăng ký một lần, không lặp lại
+            _timer.Tick += (object s, EventArgs args) => CapNhatDongHo();
+            // 2. Đồng hồ realtime tiếng Việt
+            _timer.Interval = 1000;
+            _timer.Start();
+            CapNhatDongHo();
+
 
         }
 
@@ -215,5 +228,41 @@ namespace QuanLyKhachSan_Tung.view
         {
             openChildForm(new FormQuanLyDatPhong());
         }
+
+        private void HienThiThongTinNguoiDung()
+        {
+            if (CurrentUser.User == null) return;
+
+            string ten = CurrentUser.User.TenTaiKhoan;
+            string vaiTro;
+            if (CurrentUser.User.Quyen == 1)
+                vaiTro = "KHÁCH HÀNG";
+            else if (CurrentUser.User.Quyen == 0)
+                vaiTro = "NHÂN VIÊN";
+            else
+                vaiTro = "QUẢN TRỊ VIÊN";
+
+            this.Text = $"Moonlight Hotel - Xin chào: {ten} ({vaiTro})";
+
+            if (lblWelcome != null)
+                lblWelcome.Text = $"Chào mừng, {ten} ({vaiTro})";
+        }
+
+        private void CapNhatDongHo()
+        {
+            var vietnam = new CultureInfo("vi-VN");
+            string thu = DateTime.Now.ToString("dddd", vietnam);
+            string ngay = DateTime.Now.ToString("dd/MM/yyyy", vietnam);
+            string gio = DateTime.Now.ToString("HH:mm:ss");
+
+            if (lblDatetime != null)
+                lblDatetime.Text = $"{thu}, {ngay} | {gio}";
+        }
+
+
+
+
+
+
     }
 }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormQuanLyDatPhong));
             this.panel1 = new System.Windows.Forms.Panel();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.refreshBtn = new System.Windows.Forms.Button();
@@ -38,13 +39,16 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.flowLayoutPanel1);
             this.panel1.Controls.Add(this.refreshBtn);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -59,15 +63,16 @@
             this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(782, 674);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(782, 646);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // refreshBtn
             // 
             this.refreshBtn.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.refreshBtn.Location = new System.Drawing.Point(42, 680);
+            this.refreshBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.refreshBtn.Location = new System.Drawing.Point(87, 680);
             this.refreshBtn.Name = "refreshBtn";
-            this.refreshBtn.Size = new System.Drawing.Size(200, 40);
+            this.refreshBtn.Size = new System.Drawing.Size(191, 69);
             this.refreshBtn.TabIndex = 5;
             this.refreshBtn.Text = "Làm mới";
             this.refreshBtn.UseVisualStyleBackColor = false;
@@ -76,9 +81,10 @@
             // exportBtn
             // 
             this.exportBtn.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.exportBtn.Location = new System.Drawing.Point(724, 24);
+            this.exportBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.exportBtn.Location = new System.Drawing.Point(724, 12);
             this.exportBtn.Name = "exportBtn";
-            this.exportBtn.Size = new System.Drawing.Size(194, 34);
+            this.exportBtn.Size = new System.Drawing.Size(246, 46);
             this.exportBtn.TabIndex = 3;
             this.exportBtn.Text = "Xuất Excel";
             this.exportBtn.UseVisualStyleBackColor = false;
@@ -86,9 +92,10 @@
             // showAllBtn
             // 
             this.showAllBtn.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.showAllBtn.Location = new System.Drawing.Point(376, 24);
+            this.showAllBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.showAllBtn.Location = new System.Drawing.Point(333, 12);
             this.showAllBtn.Name = "showAllBtn";
-            this.showAllBtn.Size = new System.Drawing.Size(186, 34);
+            this.showAllBtn.Size = new System.Drawing.Size(229, 46);
             this.showAllBtn.TabIndex = 4;
             this.showAllBtn.Text = "Hiển thị tất cả";
             this.showAllBtn.UseVisualStyleBackColor = false;
@@ -113,7 +120,7 @@
             this.groupBox2.AutoSize = true;
             this.groupBox2.Location = new System.Drawing.Point(141, 418);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(880, 412);
+            this.groupBox2.Size = new System.Drawing.Size(880, 331);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Lịch sử Booking";
@@ -122,9 +129,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(492, 864);
+            this.label1.BackColor = System.Drawing.Color.PaleGreen;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(399, 766);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(188, 16);
+            this.label1.Size = new System.Drawing.Size(407, 32);
             this.label1.TabIndex = 6;
             this.label1.Text = "Phòng trống sẽ hiện màu xanh!";
             this.label1.Click += new System.EventHandler(this.label1_Click);
@@ -149,6 +158,15 @@
             this.groupBox1.Text = "Thông tin chi tiết";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(12, 680);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(69, 69);
+            this.pictureBox1.TabIndex = 6;
+            this.pictureBox1.TabStop = false;
+            // 
             // FormQuanLyDatPhong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -161,11 +179,13 @@
             this.Name = "FormQuanLyDatPhong";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản Lý Đặt Phòng";
+            this.Load += new System.EventHandler(this.FormQuanLyDatPhong_Load);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -182,5 +202,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

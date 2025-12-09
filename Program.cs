@@ -19,7 +19,7 @@ namespace QuanLyKhachSan_Tung
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form_zMain());
+            Application.Run(new Form_Dangnhap());
         }
         
     }
