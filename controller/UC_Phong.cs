@@ -55,50 +55,60 @@ namespace QuanLyKhachSan_Tung.controller
                 bgColor = Color.FromArgb(40, 167, 69); // Xanh lá (Bootstrap Success)
                 statusText = "Sẵn sàng";
             }
+            else if (tt.Contains("đang dọn dẹp") || tt.Contains("dọn dẹp"))
+            {
+                bgColor = Color.FromArgb(108, 117, 125); // Xám (Bootstrap Secondary)
+                statusText = "Đang dọn dẹp";
+            }
             else if (tt.Contains("đang ở"))
             {
                 bgColor = Color.FromArgb(220, 53, 69); // Đỏ (Bootstrap Danger)
                 statusText = TenKhach;
             }
-            else //không biết ghi gì nên cho thêm case này
-            {
-                bgColor = Color.Gray;
-                statusText = "Phòng không khả dụng";
+            else if (tt.Contains("đặt trước"))
+ {
+                bgColor = Color.FromArgb(0, 123, 255); // Xanh dương (Bootstrap Primary)
+    statusText = $"Đặt: {TenKhach}";
             }
+   else //không biết ghi gì nên cho thêm case này
+       {
+     bgColor = Color.Gray;
+     statusText = "Phòng không khả dụng";
+      }
 
-            // Vẽ hình chữ nhật bo tròn
+        // Vẽ hình chữ nhật bo tròn
             Rectangle rect = this.ClientRectangle;
             rect.Width--; rect.Height--; //thu nhỏ vài pixel
 
             using (GraphicsPath path = GetRoundedPath(rect, 10))
-            using (SolidBrush brush = new SolidBrush(bgColor))
-            using (Pen pen = new Pen(Color.FromArgb(50, 0, 0, 0), 1))
+       using (SolidBrush brush = new SolidBrush(bgColor))
+       using (Pen pen = new Pen(Color.FromArgb(50, 0, 0, 0), 1))
             {
-                g.FillPath(brush, path);
-                g.DrawPath(pen, path);
+            g.FillPath(brush, path);
+             g.DrawPath(pen, path);
             }
 
-            Rectangle rectHeader = new Rectangle(0, 10, this.Width, 40);
+     Rectangle rectHeader = new Rectangle(0, 10, this.Width, 40);
             using (Font fHeader = new Font("Segoe UI", 16, FontStyle.Bold))
-            using (SolidBrush bText = new SolidBrush(textColor))
-            {
-                StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                g.DrawString(TenPhong, fHeader, bText, rectHeader, sf);
+         using (SolidBrush bText = new SolidBrush(textColor))
+ {
+         StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+    g.DrawString(TenPhong, fHeader, bText, rectHeader, sf);
             }
 
-            using (Pen pLine = new Pen(Color.FromArgb(80, 255, 255, 255), 1))
-            {
-                g.DrawLine(pLine, 10, 55, this.Width - 10, 55);
+ using (Pen pLine = new Pen(Color.FromArgb(80, 255, 255, 255), 1))
+  {
+    g.DrawLine(pLine, 10, 55, this.Width - 10, 55);
             }
 
             Rectangle rectFooter = new Rectangle(0, 60, this.Width, 40);
-            using (Font fFooter = new Font("Segoe UI", 10, FontStyle.Regular))
-            using (SolidBrush bText = new SolidBrush(textColor))
-            {
-                StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
-                g.DrawString(statusText, fFooter, bText, rectFooter, sf);
-            }
-        }
+      using (Font fFooter = new Font("Segoe UI", 10, FontStyle.Regular))
+       using (SolidBrush bText = new SolidBrush(textColor))
+    {
+          StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
+            g.DrawString(statusText, fFooter, bText, rectFooter, sf);
+       }
+     }
 
         protected override void OnMouseClick(MouseEventArgs e)
         {

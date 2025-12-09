@@ -9,6 +9,9 @@ namespace QuanLyKhachSan_Tung.controller
 {
     public class QuanLyDatPhongCtrl
     {
+        // Biến static lưu tạm các phòng vừa checkout
+        public static List<string> PhongVuaTra = new List<string>();
+
         // Func này để lấy dữ liệu đặt phòng từ hôm nay trở đi
         public List<QuanLyDatPhong> GetData()
         {
@@ -23,6 +26,7 @@ namespace QuanLyKhachSan_Tung.controller
                                 JOIN Tbl_DatPhong DP ON HD.MAHOADON = DP.MAHOADON 
                                 JOIN Tbl_Phong P ON DP.MAPHONG = P.MAPHONG 
                                 WHERE DP.NGAYTRAPHONG >= GETDATE() 
+                                AND HD.TRANGTHAI = 0
                                 ORDER BY DP.NGAYNHANPHONG ASC";
 
             try
@@ -210,6 +214,49 @@ namespace QuanLyKhachSan_Tung.controller
             }
 
             return roomNumbers;
+        }
+
+        // Func này lấy danh sách phòng vừa checkout (đang trong trạng thái dọn dẹp)
+        // Điều kiện: TrangThai = 1 và (thời gian hiện tại - thời gian lập hóa đơn) < 5 tiếng
+        public List<string> GetPhongVuaCheckout()
+        {
+            List<string> phongVuaTra = new List<string>();
+
+                        string sqlPrompt = @"SELECT DISTINCT P.TENPHONG
+                                                FROM Tbl_Phong P
+                                                JOIN Tbl_DatPhong DP ON P.MAPHONG = DP.MAPHONG
+                                                JOIN Tbl_HoaDon HD ON DP.MAHOADON = HD.MAHOADON
+                                                WHERE HD.TRANGTHAI = 1 
+                                                AND DATEDIFF(HOUR, HD.NGAYLAPHOADON, GETDATE()) < 5
+                                                ORDER BY P.TENPHONG ASC";
+
+            try
+            {
+                DBConnect dbConnect = new DBConnect();
+                using (SqlConnection conn = dbConnect.GetConnection())
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand(sqlPrompt, conn);
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        phongVuaTra.Add(reader["TENPHONG"].ToString());
+                    }
+
+                    reader.Close();
+                }
+
+                // Cập nhật biến static
+                PhongVuaTra = phongVuaTra;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi lấy danh sách phòng vừa checkout: " + ex.Message,
+                               "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            return phongVuaTra;
         }
     }
 }

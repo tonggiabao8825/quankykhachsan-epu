@@ -10,10 +10,8 @@ namespace QuanLyKhachSan_Tung.database
     public class DBConnect
     {
         // THAY ĐỔI CHUỖI 
-        private string strConn = "Data Source=MSI\\XUANTUNG;" +
-            "Initial Catalog=QuanLyKhachSan;" +
-            "Integrated Security=True;" +
-            "Encrypt=True";
+        private string strConn = "Data Source=DESKTOP-KC4B8TP\\SQLEXPRESS;Initial Catalog=QLKS-epu;Integrated Security=True;Connect Timeout=30;Encrypt=True;TrustServerCertificate=True";
+
         // Phương thức trả về đối tượng SqlConnection đã sẵn sàng
         public SqlConnection GetConnection()
         {

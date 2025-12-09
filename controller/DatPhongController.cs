@@ -79,5 +79,72 @@ namespace QuanLyKhachSan_Tung.controller
                 return false;
             }
         }
+
+        /// <summary>
+        /// Cập nhật thông tin hủy phòng (early checkout)
+        /// </summary>
+        /// <param name="maHoaDon"></param>
+        /// <param name="soNgayOThucTe"></param>
+        /// <param name="tienThucTe"></param>
+        /// <returns></returns>
+        public bool UpdateCancelBooking(int maHoaDon, int soNgayOThucTe, decimal tienThucTe)
+        {
+            string sqlUpdateDatPhong = @"UPDATE Tbl_DatPhong 
+                                          SET SONGAYLUUTRU = @soNgayThucTe,
+                                              TIENPHONGHT = @tienThucTe
+                                          WHERE MAHOADON = @maHoaDon";
+
+            string sqlUpdateHoaDon = @"UPDATE Tbl_HoaDon 
+                                        SET TRANGTHAI = 1,
+                                            NGAYLAPHOADON = GETDATE(),
+                                            THANHTOAN = @tienThucTe
+                                        WHERE MAHOADON = @maHoaDon";
+
+            try
+            {
+                DBConnect dBConnect = new DBConnect();
+                using (SqlConnection conn = dBConnect.GetConnection())
+                {
+                    conn.Open();
+                    SqlTransaction transaction = conn.BeginTransaction();
+
+                    try
+                    {
+                        // Cập nhật bảng DatPhong
+                        using (SqlCommand cmd1 = new SqlCommand(sqlUpdateDatPhong, conn, transaction))
+                        {
+                            cmd1.Parameters.AddWithValue("@soNgayThucTe", soNgayOThucTe);
+                            cmd1.Parameters.AddWithValue("@tienThucTe", tienThucTe);
+                            cmd1.Parameters.AddWithValue("@maHoaDon", maHoaDon);
+                            cmd1.ExecuteNonQuery();
+                        }
+
+                        // Cập nhật bảng HoaDon
+                        using (SqlCommand cmd2 = new SqlCommand(sqlUpdateHoaDon, conn, transaction))
+                        {
+                            cmd2.Parameters.AddWithValue("@tienThucTe", tienThucTe);
+                            cmd2.Parameters.AddWithValue("@maHoaDon", maHoaDon);
+                            cmd2.ExecuteNonQuery();
+                        }
+
+                        transaction.Commit();
+                        return true;
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        MessageBox.Show("Lỗi khi cập nhật hủy phòng: " + ex.Message,
+                                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi kết nối database: " + ex.Message,
+                                "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
     }
 }

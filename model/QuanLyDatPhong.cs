@@ -67,5 +67,23 @@ namespace QuanLyKhachSan_Tung.model
             NgayTraPhong = ngayTraPhong;
             TrangThai = trangThai;
         }
-    }
-}
+    public decimal TinhTien(int giaPhong, int soNgay, int ngayConLai)
+        {
+            if (ngayConLai == 0)
+            {
+                return giaPhong * soNgay;
+            }
+            if (ngayConLai == 1)
+            {
+                return giaPhong * soNgay;
+
+            }
+            else
+            {
+                decimal tienPhat = (giaPhong * ngayConLai) * 0.5m;
+                return (giaPhong * soNgay) + tienPhat;
+            }
+
+        }
+    } }
+
